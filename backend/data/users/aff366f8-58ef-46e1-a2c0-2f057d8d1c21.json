@@ -1,0 +1,30 @@
+{
+  "id": "aff366f8-58ef-46e1-a2c0-2f057d8d1c21",
+  "username": "2",
+  "password_hash": "scrypt:32768:8:1$acURz2oxZTHAUs7l$d780c43f851c3b3f416430b303216e3028cc98bb494988aa1c89b8254ad5b0dc6a46d777074589e6cb65245b1c382ae817483d830ddc76d57b4c42ab95020a02",
+  "course_progress": {
+    "duibo_coordinated_deployment": {
+      "completed": true,
+      "score": 100.0,
+      "last_attempt": {
+        "total": 10,
+        "correct": 10,
+        "wrong": 0,
+        "score": 100.0,
+        "passed": true
+      }
+    }
+  },
+  "quiz_history": {
+    "duibo_coordinated_deployment": {
+      "total": 10,
+      "correct": 10,
+      "wrong": 0,
+      "score": 100.0,
+      "passed": true
+    }
+  },
+  "wrong_questions": {
+    "duibo_coordinated_deployment": []
+  }
+}

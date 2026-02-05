@@ -1,0 +1,324 @@
+{
+  "id": "admin",
+  "username": "1",
+  "password_hash": "scrypt:32768:8:1$Hsl8ZGRXGHcWwm0w$9f14eec839c26f8e6d0c2659acbfb7f9ac331501197f336328e67564df78a180c7ac3bc4b3a68d9aa24d9046af6394ddbd0a4c0d3f85ab628158a5a7fa66580f",
+  "is_admin": true,
+  "course_progress": {
+    "duibo_coordinated_deployment": {
+      "completed": false,
+      "score": 40.0,
+      "last_attempt": {
+        "total": 10,
+        "correct": 4,
+        "wrong": 6,
+        "score": 40.0,
+        "passed": false
+      }
+    },
+    "duike_escapes": {
+      "completed": false,
+      "score": 20.0,
+      "last_attempt": {
+        "total": 10,
+        "correct": 2,
+        "wrong": 8,
+        "score": 20.0,
+        "passed": false
+      }
+    },
+    "course_9cc4fa1a": {
+      "completed": false,
+      "score": 30.0,
+      "last_attempt": {
+        "total": 10,
+        "correct": 3,
+        "wrong": 7,
+        "score": 30.0,
+        "passed": false
+      }
+    }
+  },
+  "quiz_history": {
+    "duibo_coordinated_deployment": {
+      "total": 10,
+      "correct": 4,
+      "wrong": 6,
+      "score": 40.0,
+      "passed": false
+    },
+    "duike_escapes": {
+      "total": 10,
+      "correct": 2,
+      "wrong": 8,
+      "score": 20.0,
+      "passed": false
+    },
+    "course_9cc4fa1a": {
+      "total": 10,
+      "correct": 3,
+      "wrong": 7,
+      "score": 30.0,
+      "passed": false
+    }
+  },
+  "wrong_questions": {
+    "duibo_coordinated_deployment": [
+      {
+        "id": "q1",
+        "question": "讲义中初始方案失败的核心原因是？",
+        "options": [
+          "算力不足",
+          "提示词过长且试图让模型同时处理规则判断和语义理解",
+          "业务流程过于简单",
+          ""
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q2",
+        "question": "第一轮优化后，提示词中保留的主要内容是？",
+        "options": [
+          "完整的业务手册",
+          "所有 6 个智能体的职责说明",
+          "经过代码筛选后的动态候选智能体职责",
+          ""
+        ],
+        "correct_answer": 2,
+        "explanation": ""
+      },
+      {
+        "id": "q9",
+        "question": "优先级分层执行原则建议第一层通常处理什么？",
+        "options": [
+          "复杂的语义分析",
+          "QA 检索或简单的规则过滤",
+          "角色扮演设置",
+          ""
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q13",
+        "question": "根据“单一职责”原则，如果用户同时要求“退货并退差价”，应该？",
+        "options": [
+          "写一个巨大的提示词处理所有要求",
+          "拆分为两个子任务分别调用对应的智能体",
+          "",
+          ""
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q15",
+        "question": "动态注入提示词意味着？",
+        "options": [
+          "提示词每秒都在变",
+          "根据前置规则筛选结果，只把相关的职责喂给模型",
+          "",
+          ""
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q21",
+        "question": "如果子智能体之间有大量重叠的逻辑，最佳做法是？",
+        "options": [
+          "允许重复",
+          "提取公共逻辑作为“基座”或通过代码前置处理",
+          "",
+          ""
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      }
+    ],
+    "duike_escapes": [
+      {
+        "id": "q1",
+        "question": "对客转义智能体的输入包括以下哪项？",
+        "options": [
+          "达人信息（JSON格式）",
+          "用户反馈",
+          "数据库查询结果",
+          "模型评估指标"
+        ],
+        "correct_answer": 0,
+        "explanation": "对客转义智能体的输入包括达人信息，格式为JSON，包含达人昵称和主页链接等。"
+      },
+      {
+        "id": "q5",
+        "question": "在项目初始流程设计中，哪一项是初始提示词设计的关键组成部分？",
+        "options": [
+          "用户输入的反馈",
+          "代码实现",
+          "流程图",
+          "达人信息"
+        ],
+        "correct_answer": 2,
+        "explanation": "流程图是初始流程设计的重要组成部分，帮助可视化工作流程。"
+      },
+      {
+        "id": "q6",
+        "question": "在对客转义项目的精分部分，第一次精分主要关注什么？",
+        "options": [
+          "输入数据格式",
+          "输出结果的质量",
+          "字段的完整性",
+          "模型的稳定性"
+        ],
+        "correct_answer": 0,
+        "explanation": "第一次精分主要关注输入数据的格式和质量，以确保数据的有效性。"
+      },
+      {
+        "id": "q7",
+        "question": "在智能体的工作原理中，模板填充的最终输出是什么？",
+        "options": [
+          "JSON格式的字典",
+          "融合后的文本",
+          "最终模板文本",
+          "错误日志"
+        ],
+        "correct_answer": 2,
+        "explanation": "模板填充的最终输出是融合并填充后的最终模板文本，包含所有必要字段和信息。"
+      },
+      {
+        "id": "q8",
+        "question": "在代码实现中，哪个模块负责处理模板选择？",
+        "options": [
+          "数据融合",
+          "JSON转换",
+          "模板选择",
+          "输出生成"
+        ],
+        "correct_answer": 2,
+        "explanation": "模板选择模块负责根据产品品类选择最合适的专用模板。"
+      },
+      {
+        "id": "q9",
+        "question": "在对客转义智能体设计中，极积职责原则的主要目的是？",
+        "options": [
+          "提升模型的灵活性",
+          "降低模型的幻觉率",
+          "增加代码的复杂性",
+          "扩展功能模块"
+        ],
+        "correct_answer": 1,
+        "explanation": "极积职责原则的主要目的是降低模型的幻觉率，提高系统的稳定性。"
+      },
+      {
+        "id": "q10",
+        "question": "在处理未使用的键时，代码如何处理它们？",
+        "options": [
+          "直接删除",
+          "记录日志",
+          "返回给用户",
+          "生成其他要求"
+        ],
+        "correct_answer": 3,
+        "explanation": "代码会检查未使用的键并生成其他要求，列出未使用的字段信息。"
+      },
+      {
+        "id": "q12",
+        "question": "在项目的第二次精分中，主要关注的是什么？",
+        "options": [
+          "用户体验",
+          "代码优化",
+          "数据安全",
+          "功能扩展"
+        ],
+        "correct_answer": 1,
+        "explanation": "第二次精分主要关注代码的优化和改进，以提高系统的性能和稳定性。"
+      }
+    ],
+    "course_9cc4fa1a": [
+      {
+        "id": "1",
+        "question": "在文档定义的智能体职责中，其生成回复的最核心依据是？",
+        "options": [
+          "历史所有聊天记录",
+          "完整上下文 + 当前稿件流程状态 (process) + 客户意图",
+          "随机生成的礼貌用语",
+          "无此选项"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "3",
+        "question": "第一轮精分的主要操作是？",
+        "options": [
+          "增加更多提示词",
+          "将“是否转人工”和“是否催稿”的判断从主提示词中脱离",
+          "修改模型参数",
+          "无此选项"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "11",
+        "question": "文档提到的“去幻觉”最有效手段是？",
+        "options": [
+          "增加模型采样温度",
+          "提示词拆分：让大模型在单一状态下执行任务",
+          "延长对话长度",
+          "无此选项"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "13",
+        "question": "文档认为，流程图中“节点”的定义对于技术、业务、编程三方的意义在于？",
+        "options": [
+          "增加文档美观度",
+          "减少语言歧义，让三方直观理解流程走向",
+          "提高打印速度",
+          "无此选项"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "31",
+        "question": "动态调用子提示词（第二轮精分经验）对法律智能体最大的好处是？",
+        "options": [
+          "节省电费",
+          "避免法律条文过多干扰模型对当前案情的判断（去幻觉）",
+          "无此选项",
+          "无此选项"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "37",
+        "question": "转人工安抚语设计为“正在为您联系律师”而不是直接断开，体现了？",
+        "options": [
+          "流程流转的连续性",
+          "模型的随机性",
+          "无此选项",
+          "无此选项"
+        ],
+        "correct_answer": 0,
+        "explanation": ""
+      },
+      {
+        "id": "45",
+        "question": "什么时候应该合并两个状态的提示词？",
+        "options": [
+          "当两个状态的回复逻辑和验收标准完全一致时",
+          "当你想减少代码行数时",
+          "无此选项",
+          "无此选项"
+        ],
+        "correct_answer": 0,
+        "explanation": ""
+      }
+    ]
+  }
+}

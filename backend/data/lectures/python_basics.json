@@ -1,0 +1,12 @@
+{
+  "id": "python_basics",
+  "name": "Python基础教程",
+  "description": "从零开始学习Python编程语言的基础知识，包括变量、数据类型、控制流、函数等核心概念。",
+  "tags": [
+    "Python",
+    "编程基础",
+    "入门"
+  ],
+  "content": "Python 是一种高级编程语言，以其简洁易读的语法而闻名。本教程将带你了解Python的基础知识。\n\n## 变量和数据类型\n\n在Python中，变量不需要声明类型。你可以直接赋值创建变量：\n\n```python\nx = 10\nname = \"Alice\"\nis_student = True\nprice = 19.99\n```\n\nPython有以下基本数据类型：\n- int（整数）：如 1, -5, 100\n- float（浮点数）：如 3.14, -0.5\n- str（字符串）：如 \"Hello\", 'Python'\n- bool（布尔）：True, False\n- list（列表）：[1, 2, 3], ['a', 'b', 'c']\n- tuple（元组）：(1, 2, 3)（不可变）\n- dict（字典）：{'name': 'John', 'age': 25}\n\n## 控制流\n\n### if语句\n\n```python\nage = 18\nif age >= 18:\n    print(\"成年\")\nelse:\n    print(\"未成年\")\n```\n\n### for循环\n\n```python\nfruits = ['apple', 'banana', 'orange']\nfor fruit in fruits:\n    print(fruit)\n```\n\n范围循环：\n```python\nfor i in range(5):\n    print(i)  # 输出 0, 1, 2, 3, 4\n```\n\n### while循环\n\n```python\ncount = 0\nwhile count < 5:\n    print(count)\n    count += 1\n```\n\n## 函数\n\n定义函数使用def关键字：\n\n```python\ndef greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Bob\"))  # 输出: Hello, Bob!\n```\n\n带默认参数的函数：\n\n```python\ndef power(base, exponent=2):\n    return base ** exponent\n\nprint(power(3))    # 输出: 9\nprint(power(3, 3)) # 输出: 27\n```\n\n## 列表操作\n\n```python\nnumbers = [1, 2, 3, 4, 5]\n\n# 访问元素\nprint(numbers[0])  # 输出: 1\n\n# 切片\nprint(numbers[1:3])  # 输出: [2, 3]\n\n# 添加元素\nnumbers.append(6)\n\n# 删除元素\nnumbers.remove(2)\n\n# 列表长度\nprint(len(numbers))\n```\n\n## 字典操作\n\n```python\nperson = {\n    'name': 'John',\n    'age': 30,\n    'city': 'New York'\n}\n\n# 访问值\nprint(person['name'])  # 输出: John\n\n# 添加键值对\nperson['email'] = 'john@example.com'\n\n# 删除键值对\ndel person['age']\n\n# 遍历字典\nfor key, value in person.items():\n    print(f\"{key}: {value}\")\n```\n\n## 异常处理\n\n使用try-except捕获异常：\n\n```python\ntry:\n    result = 10 / 0\nexcept ZeroDivisionError:\n    print(\"不能除以零\")\nfinally:\n    print(\"这是finally块\")\n```\n\n## 总结\n\nPython是一门功能强大且易于学习的编程语言。掌握这些基础知识后，你可以开始构建更复杂的应用程序。建议多练习，不断巩固所学知识。",
+  "indexed": true
+}

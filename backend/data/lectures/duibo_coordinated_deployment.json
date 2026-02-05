@@ -1,0 +1,17 @@
+{
+  "id": "duibo_coordinated_deployment",
+  "name": "对博统筹：智能体拆分与编排",
+  "description": "通过实例演示如何拆分AI提示词、设计调度逻辑、构建可落地的智能体系统。",
+  "tags": [
+    "AI",
+    "智能体",
+    "Prompt工程",
+    "系统设计"
+  ],
+  "type": "pdf",
+  "content": "",
+  "source_file": "刘晨华-对博统筹沉淀.pdf",
+  "file_size": 2687000,
+  "upload_date": "2025-02-05",
+  "indexed": true
+}

@@ -1,0 +1,159 @@
+对客转义智能体项目沉淀总结 2.0
+
+项目沉淀总结
+1. 智能体定义
+  1.1 输入/输出
+  1.2 职责
+2. 工作原理
+  2.1 数据融合
+  2.2 JSON转换
+  2.3 模板选择
+  2.4 模板填充
+  总结：高容错与降级策略的系统化
+3. 项目初始流程设计方案
+  3.1 初始提示词设计
+  3.2 初始工作流程
+4. 精分部分
+  4.1 第一次精分
+  4.2 第二次精分
+5. 核心产物
+  5.1 流程图
+  5.2 最终提示词
+    5.2.1 模板字段定义（prompt1-prompt7）
+    5.2.2 功能提示词（prompt8-prompt10）
+  5.3 代码
+6. 总结
+
+项目沉淀总结
+
+1. 智能体定义
+
+1.1 输入/输出
+
+- 输入：
+  - 达人信息（JSON格式，包含达人昵称、达人主页链接等）
+  - 两个对客订阅模板文本（text1和text2）
+
+- 输出：
+  - 融合并填充后的最终模板文本，包含所有必要字段和达人信息
+
+智能体的工作流程部分为四个核心步骤，各步骤之间紧密关联，形成一个完整的处理链路：
+
+2.1 数据融合
+• 输入：两个对齐订单位模校文本（text1和text2）
+• 处理逻辑：
+  ◦ 调用 fusion_prompt 提示词，根据预设规则融合两个文本
+  ◦ 融合规则优先级：
+    i. 排除要求冲突时，选择较大值
+    ii. 其他字段冲突时，以text2为准
+    iii. 去除重复信息，保留所有独特信息
+    iv. 保持原始格式和术语不变
+• 输出：融合后的完整文本
+
+2.2 JSON转换
+• 输入：融合后的文本
+• 处理逻辑：
+  ◦ 调用 dict_prompt 提示词，将融合后的文本转换为JSON格式
+  ◦ 转换规则：
+    • 仅提取冒号(:)前后的内容作为键值对
+    • 不能改任何键名或值的内容
+    • 保持原始文本中的专业术语和数字不变
+    • 保留值中的多个选项（如“是/否”）
+    • 输出标准JSON字典格式
+• 输出：包含所有字段的JSON字典
+
+2.3 模板选择
+• 输入：JSON字典中的产品品类
+• 处理逻辑：
+  ◦ 调用 template_prompt 提示词，根据产品品类选择最合适的专用模板
+  ◦ 模板选择规则：
+    • 小家电不安装版：适用于不需要现场安装的小家电
+    • 大家电安装版：适用于需上门安装或大件家电产品
+    • 母婴：适用于母婴用品，如奶粉、尿不湿、玩具等
+    • 食类：适用于食品饮料，如咖啡、零食、餐厅等
+    • 时尚服装：适用于服装鞋帽，如衣服、鞋子、配饰等
+    • 美妆护肤：适用于化妆品和护肤品，如面膜、口红、面霜等
+    • 通用模板：当产品品类与以上任何专用模板都不匹配时使用
+• 输出：选中的模板名称
+
+```
+"""Answer Agent Service实现
+"""
+
+import json
+import os
+import re
+from typing import List, Dict
+from jinja2 import Template
+from common.log import log
+from core.base_schema import Message
+from core.base_service import BaseAgentService
+from ..schema.schema import AgentIn
+
+class AgentService(BaseAgentService):
+    """问答应答智能体服务"""
+
+    def __init__(self, prompts, llm, agent_info, kb=None):
+        super().__init__(prompts, llm, agent_info, kb=kb)
+        self.PMsgAI = []
+
+    async def _initialize_impl(self) -> None:
+        """初始化实现"""
+        pass
+
+    async def _process_impl(self, chat_llm, messages: List[Message], prompts: Dict[str, str], input_data: AgentIn, stream: bool = False, **kwargs) -> str:
+        template_map = {
+            "小家电小安装版": prompts.get('template_home_small'),
+            "大家电安装版": prompts.get('template_home_large'),
+            "母婴": prompts.get('template_maternal'),
+            "美食": prompts.get('template_food'),
+            "时尚服装": prompts.get('template_fashion'),
+            "美妆护肤": prompts.get('template_beauty'),
+            "通用": prompts.get('template_general')
+        }
+        try:
+            influencer_info = input_data.blogger_info
+            influencer_name = influencer_info.get("达人昵称", "")
+            influencer_link = influencer_info.get("达人主页链接", "")
+        except json.JSONDecodeError:
+            print("达人信息格式错误，请使用JSON格式。")
+            exit()
+
+        fusion_prompt = prompts.get('fusion_prompt')
+        fusion_prompt = fusion_prompt.format(text1=input_data.duike_order_template1, text2=input_data.duike_order_template2)
+        fusion_messages = [
+            {
+                "role": "user",
+                "content": fusion_prompt,
+            }
+        ]
+        fused_text = await chat_llm.process_message(fusion_messages)
+
+        dict_prompt = prompts.get('dict_prompt')
+        dict_prompt = dict_prompt.replace("{fused_text}", fused_text)
+```
+
+```
+111     # 替换占位符函数
+112     def _replace(match):
+113         key = match.group(1)
+114         return str(output.get(key, ""))
+115 
+116     fop = re.sub(r'\[\[([^\]]+)\]\]', _replace, selected_template)
+117 
+118     # 检查未使用的键
+119     unused_items = {k: v for k, v in output.items() if k not in placeholders_set}
+120     if unused_items:
+121         other_reqs = "\n".join([f"  - {k}: {v}" for k, v in unused_items.items()])
+122         fop += f"\n其他要求:\n{other_reqs}"
+123 
+124     return fop
+125 
+6. 总结
+
+1. 在项目开始前与业务充分沟通，明确需求
+2. 智能体设计遵循“极积职责”原则，降低模型的幻觉率，提升稳定性
+3. 代码包含多层容错机制，确定了代码的健壮性
+4. 我们要构建了足够多、覆盖边界情况，针对每个节点的测试用例（如字段完全冲突、模板缺失关键信息等）来验证流水线的每个环节。
+```
+
