@@ -190,7 +190,6 @@ body {
   border-radius: 16px;
   max-width: 85%;
   word-wrap: break-word;
-  line-height: 1.6;
 }
 
 .chat-message.user {
@@ -426,36 +425,17 @@ body {
   color: #dc3545;
 }
 
-.recommendations-content h1,
-.recommendations-content h2,
-.recommendations-content h3,
-.recommendations-content h4,
-.recommendations-content h5,
-.recommendations-content h6 {
-  margin-top: 16px;
-  margin-bottom: 8px;
-  color: #333;
-  font-weight: 600;
+.recommendations-content {
+  line-height: 1.8;
 }
 
-.recommendations-content h1 {
-  font-size: 1.5rem;
-  border-bottom: 2px solid #e0e0e0;
-  padding-bottom: 8px;
-}
-
-.recommendations-content h2 {
-  font-size: 1.3rem;
-}
-
-.recommendations-content h3 {
-  font-size: 1.1rem;
+.recommendations-content > * {
+  margin-bottom: 12px;
 }
 
 .recommendations-content p {
   margin-bottom: 12px;
   color: #444;
-  line-height: 1.8;
 }
 
 .recommendations-content ul,
@@ -467,7 +447,6 @@ body {
 .recommendations-content li {
   margin-bottom: 8px;
   color: #444;
-  line-height: 1.8;
 }
 
 .recommendations-content ul li {

@@ -1,11 +1,30 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { getQuestions, submitAnswers, getRecommendations } from '../services/api';
+import { getQuestions, submitAnswers, getRecommendations, getRecommendationsStream } from '../services/api';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import 'highlight.js/styles/github-dark.css';
+
+const CustomMarkdown = ({ children }) => {
+  return (
+    <div style={{ lineHeight: '1.8' }}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeHighlight]}
+        components={{
+          p: ({ node, ...props }) => <p style={{ marginBottom: '12px' }} {...props} />,
+          ul: ({ node, ...props }) => <ul style={{ marginBottom: '12px', paddingLeft: '24px' }} {...props} />,
+          ol: ({ node, ...props }) => <ol style={{ marginBottom: '12px', paddingLeft: '24px' }} {...props} />,
+          li: ({ node, ...props }) => <li style={{ marginBottom: '8px' }} {...props} />,
+        }}
+      >
+        {children}
+      </ReactMarkdown>
+    </div>
+  );
+};
 
 const Quiz = () => {
   const { courseId } = useParams();
@@ -49,11 +68,21 @@ const Quiz = () => {
       if (response.result.wrong > 0) {
         setShowRecommendations(true);
         setLoadingRecommendations(true);
+        setRecommendations('');
+
         try {
-          const recData = await getRecommendations(courseId, user.id);
-          setRecommendations(recData.recommendations);
+          await getRecommendationsStream(courseId, user.id, (chunk) => {
+            setRecommendations(prev => prev + chunk);
+          });
         } catch (err) {
-          console.error('获取推荐失败', err);
+          console.error('流式获取推荐失败，尝试降级:', err);
+          try {
+            const recData = await getRecommendations(courseId, user.id);
+            setRecommendations(recData.recommendations);
+          } catch (fallbackErr) {
+            console.error('获取推荐失败', fallbackErr);
+            setRecommendations('抱歉，获取学习建议失败，请稍后再试。');
+          }
         } finally {
           setLoadingRecommendations(false);
         }
@@ -114,19 +143,16 @@ const Quiz = () => {
           {showRecommendations && (
             <div className="card" style={{ marginTop: 30 }}>
               <h2>💡 学习建议</h2>
-              {loadingRecommendations ? (
+              {loadingRecommendations && recommendations === '' ? (
                 <div style={{ textAlign: 'center', padding: '40px', color: '#666' }}>
                   <span style={{ animation: 'pulse 1.5s infinite', fontSize: '24px', marginRight: '10px' }}>💡</span>
                   <span>正在分析您的答题情况并生成学习建议...</span>
                 </div>
               ) : (
-                <div className="recommendations-content" style={{ marginTop: 15 }}>
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    rehypePlugins={[rehypeHighlight]}
-                  >
+                <div style={{ marginTop: 15 }}>
+                  <CustomMarkdown>
                     {recommendations}
-                  </ReactMarkdown>
+                  </CustomMarkdown>
                 </div>
               )}
             </div>

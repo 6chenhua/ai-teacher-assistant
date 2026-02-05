@@ -14,6 +14,14 @@ const Dashboard = () => {
     fetchCourses();
   }, []);
 
+  useEffect(() => {
+    if (user) {
+      console.log('User updated:', user.username, user.course_progress);
+      // 强制重新渲染以更新课程排序
+      setCourses(prev => [...prev]);
+    }
+  }, [user]);
+
   const fetchCourses = async () => {
     try {
       const data = await getCourses();
@@ -29,6 +37,21 @@ const Dashboard = () => {
     logout();
     navigate('/login');
   };
+
+  const sortCourses = (coursesList) => {
+    return coursesList.sort((a, b) => {
+      const progressA = user?.course_progress?.[a.id];
+      const progressB = user?.course_progress?.[b.id];
+      const isCompletedA = progressA?.completed;
+      const isCompletedB = progressB?.completed;
+
+      if (isCompletedA && !isCompletedB) return 1;
+      if (!isCompletedA && isCompletedB) return -1;
+      return 0;
+    });
+  };
+
+  const sortedCourses = sortCourses([...courses]);
 
   if (loading) return <div className="container">加载中...</div>;
 
@@ -81,7 +104,7 @@ const Dashboard = () => {
           <UploadCourse onUploadSuccess={fetchCourses} />
         </div>
         <div className="course-grid" style={{ marginTop: 15 }}>
-          {courses.map((course) => {
+          {sortedCourses.map((course) => {
             const progress = user?.course_progress?.[course.id];
             const isCompleted = progress?.completed;
             const score = progress?.score?.toFixed(0);

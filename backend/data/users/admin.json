@@ -6,12 +6,12 @@
   "course_progress": {
     "duibo_coordinated_deployment": {
       "completed": false,
-      "score": 40.0,
+      "score": 50.0,
       "last_attempt": {
         "total": 10,
-        "correct": 4,
-        "wrong": 6,
-        "score": 40.0,
+        "correct": 5,
+        "wrong": 5,
+        "score": 50.0,
         "passed": false
       }
     },
@@ -28,12 +28,12 @@
     },
     "course_9cc4fa1a": {
       "completed": false,
-      "score": 30.0,
+      "score": 40.0,
       "last_attempt": {
         "total": 10,
-        "correct": 3,
-        "wrong": 7,
-        "score": 30.0,
+        "correct": 4,
+        "wrong": 6,
+        "score": 40.0,
         "passed": false
       }
     }
@@ -41,9 +41,9 @@
   "quiz_history": {
     "duibo_coordinated_deployment": {
       "total": 10,
-      "correct": 4,
-      "wrong": 6,
-      "score": 40.0,
+      "correct": 5,
+      "wrong": 5,
+      "score": 50.0,
       "passed": false
     },
     "duike_escapes": {
@@ -55,9 +55,9 @@
     },
     "course_9cc4fa1a": {
       "total": 10,
-      "correct": 3,
-      "wrong": 7,
-      "score": 30.0,
+      "correct": 4,
+      "wrong": 6,
+      "score": 40.0,
       "passed": false
     }
   },
@@ -76,35 +76,23 @@
         "explanation": ""
       },
       {
-        "id": "q2",
-        "question": "第一轮优化后，提示词中保留的主要内容是？",
+        "id": "q5",
+        "question": "讲义最终方案中使用什么工具取代了大模型的语义调度判断？",
         "options": [
-          "完整的业务手册",
-          "所有 6 个智能体的职责说明",
-          "经过代码筛选后的动态候选智能体职责",
+          "映射表（dispatch_map）",
+          "随机数生成器",
+          "向量数据库直接返回",
           ""
         ],
-        "correct_answer": 2,
+        "correct_answer": 0,
         "explanation": ""
       },
       {
-        "id": "q9",
-        "question": "优先级分层执行原则建议第一层通常处理什么？",
+        "id": "q14",
+        "question": "如果用户输入很模糊（如“喂，在吗”），系统应调用哪个智能体？",
         "options": [
-          "复杂的语义分析",
-          "QA 检索或简单的规则过滤",
-          "角色扮演设置",
-          ""
-        ],
-        "correct_answer": 1,
-        "explanation": ""
-      },
-      {
-        "id": "q13",
-        "question": "根据“单一职责”原则，如果用户同时要求“退货并退差价”，应该？",
-        "options": [
-          "写一个巨大的提示词处理所有要求",
-          "拆分为两个子任务分别调用对应的智能体",
+          "强制退货智能体",
+          "兜底 QA 智能体",
           "",
           ""
         ],
@@ -112,11 +100,11 @@
         "explanation": ""
       },
       {
-        "id": "q15",
-        "question": "动态注入提示词意味着？",
+        "id": "q17",
+        "question": "RAG 优先策略的主要优势是？",
         "options": [
-          "提示词每秒都在变",
-          "根据前置规则筛选结果，只把相关的职责喂给模型",
+          "让模型更有礼貌",
+          "避免模糊语义判断，提升检索效率",
           "",
           ""
         ],
@@ -236,42 +224,6 @@
     ],
     "course_9cc4fa1a": [
       {
-        "id": "1",
-        "question": "在文档定义的智能体职责中，其生成回复的最核心依据是？",
-        "options": [
-          "历史所有聊天记录",
-          "完整上下文 + 当前稿件流程状态 (process) + 客户意图",
-          "随机生成的礼貌用语",
-          "无此选项"
-        ],
-        "correct_answer": 1,
-        "explanation": ""
-      },
-      {
-        "id": "3",
-        "question": "第一轮精分的主要操作是？",
-        "options": [
-          "增加更多提示词",
-          "将“是否转人工”和“是否催稿”的判断从主提示词中脱离",
-          "修改模型参数",
-          "无此选项"
-        ],
-        "correct_answer": 1,
-        "explanation": ""
-      },
-      {
-        "id": "11",
-        "question": "文档提到的“去幻觉”最有效手段是？",
-        "options": [
-          "增加模型采样温度",
-          "提示词拆分：让大模型在单一状态下执行任务",
-          "延长对话长度",
-          "无此选项"
-        ],
-        "correct_answer": 1,
-        "explanation": ""
-      },
-      {
         "id": "13",
         "question": "文档认为，流程图中“节点”的定义对于技术、业务、编程三方的意义在于？",
         "options": [
@@ -284,11 +236,35 @@
         "explanation": ""
       },
       {
-        "id": "31",
-        "question": "动态调用子提示词（第二轮精分经验）对法律智能体最大的好处是？",
+        "id": "15",
+        "question": "在判断是否需要催稿的代码逻辑中，主要的参考依据是？",
         "options": [
-          "节省电费",
-          "避免法律条文过多干扰模型对当前案情的判断（去幻觉）",
+          "客户的语气是否生硬",
+          "当前时间与最后回复时间的差值",
+          "专门的催稿判断提示词（prompt_is_reminder）的输出",
+          "无此选项"
+        ],
+        "correct_answer": 2,
+        "explanation": ""
+      },
+      {
+        "id": "17",
+        "question": "文档中提到，“职责划分”的核心是？",
+        "options": [
+          "全部交给大模型",
+          "明确代码处理确定性逻辑，模型处理语义理解逻辑",
+          "全部由人工处理",
+          "无此选项"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "21",
+        "question": "用户输入“我不想跟机器人说话，我要找律师！”，根据文档经验，应优先触发？",
+        "options": [
+          "法律建议生成",
+          "转人工判断逻辑",
           "无此选项",
           "无此选项"
         ],
@@ -296,27 +272,27 @@
         "explanation": ""
       },
       {
-        "id": "37",
-        "question": "转人工安抚语设计为“正在为您联系律师”而不是直接断开，体现了？",
+        "id": "41",
+        "question": "如果你发现你的“转人工判断”模型总是误判，最好的优化方向是？",
         "options": [
-          "流程流转的连续性",
-          "模型的随机性",
+          "把它合并回主提示词",
+          "优化该独立模块的提示词示例，或增加代码关键词库做前置拦截",
           "无此选项",
           "无此选项"
         ],
-        "correct_answer": 0,
+        "correct_answer": 1,
         "explanation": ""
       },
       {
-        "id": "45",
-        "question": "什么时候应该合并两个状态的提示词？",
+        "id": "43",
+        "question": "文档中提到“多人协调对定义的统一”，这暗示了拆分过细可能导致？",
         "options": [
-          "当两个状态的回复逻辑和验收标准完全一致时",
-          "当你想减少代码行数时",
+          "运行速度变慢",
+          "不同模块负责人对同一个状态的理解不一致，产生逻辑冲突",
           "无此选项",
           "无此选项"
         ],
-        "correct_answer": 0,
+        "correct_answer": 1,
         "explanation": ""
       }
     ]

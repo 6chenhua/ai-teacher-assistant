@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from config import Config
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../utils'))
 from file_converter import FileConverter, convert_file_to_json
 
 class BatchImporter:

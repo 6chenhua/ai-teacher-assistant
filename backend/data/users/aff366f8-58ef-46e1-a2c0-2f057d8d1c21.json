@@ -13,6 +13,28 @@
         "score": 100.0,
         "passed": true
       }
+    },
+    "course_f4ebd2dc": {
+      "completed": false,
+      "score": 80.0,
+      "last_attempt": {
+        "total": 10,
+        "correct": 8,
+        "wrong": 2,
+        "score": 80.0,
+        "passed": false
+      }
+    },
+    "duike_escapes": {
+      "completed": false,
+      "score": 30.0,
+      "last_attempt": {
+        "total": 10,
+        "correct": 3,
+        "wrong": 7,
+        "score": 30.0,
+        "passed": false
+      }
     }
   },
   "quiz_history": {
@@ -22,9 +44,135 @@
       "wrong": 0,
       "score": 100.0,
       "passed": true
+    },
+    "course_f4ebd2dc": {
+      "total": 10,
+      "correct": 8,
+      "wrong": 2,
+      "score": 80.0,
+      "passed": false
+    },
+    "duike_escapes": {
+      "total": 10,
+      "correct": 3,
+      "wrong": 7,
+      "score": 30.0,
+      "passed": false
     }
   },
   "wrong_questions": {
-    "duibo_coordinated_deployment": []
+    "duibo_coordinated_deployment": [],
+    "course_f4ebd2dc": [
+      {
+        "id": "q25",
+        "question": "模仿文档中的“维度要求”，在生成“美食攻略”时，提示词应明确要求包含？",
+        "options": [
+          "餐厅名称 + 必点菜品 + 价格区间 + 距离景点的距离",
+          "越多越好",
+          "无此选项",
+          "无此选项"
+        ],
+        "correct_answer": 0,
+        "explanation": ""
+      },
+      {
+        "id": "q39",
+        "question": "流程图在行程规划项目中的价值在于？",
+        "options": [
+          "记录景点的图片",
+          "明确数据流向和子任务的依赖关系",
+          "无此选项",
+          "无此选项"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      }
+    ],
+    "duike_escapes": [
+      {
+        "id": "q1",
+        "question": "对客转义智能体的输入包括以下哪项？",
+        "options": [
+          "达人信息（JSON格式）",
+          "用户反馈",
+          "数据库查询结果",
+          "模型评估指标"
+        ],
+        "correct_answer": 0,
+        "explanation": "对客转义智能体的输入包括达人信息，格式为JSON，包含达人昵称和主页链接等。"
+      },
+      {
+        "id": "q2",
+        "question": "在对客转义智能体中，数据融合的处理逻辑中，遇到字段冲突时的优先选择是什么？",
+        "options": [
+          "以text1为准",
+          "以text2为准",
+          "随机选择",
+          "优先选择较小值"
+        ],
+        "correct_answer": 1,
+        "explanation": "在数据融合中，其他字段冲突时，以text2为准，是处理逻辑的一部分。"
+      },
+      {
+        "id": "q3",
+        "question": "在JSON转换步骤中，文本转换为JSON的规则是什么？",
+        "options": [
+          "只提取冒号前后的内容",
+          "允许修改键名",
+          "保留所有格式",
+          "去除重复信息"
+        ],
+        "correct_answer": 0,
+        "explanation": "JSON转换规则中，明确只提取冒号前后的内容作为键值对。"
+      },
+      {
+        "id": "q5",
+        "question": "在项目初始流程设计中，哪一项是初始提示词设计的关键组成部分？",
+        "options": [
+          "用户输入的反馈",
+          "代码实现",
+          "流程图",
+          "达人信息"
+        ],
+        "correct_answer": 2,
+        "explanation": "流程图是初始流程设计的重要组成部分，帮助可视化工作流程。"
+      },
+      {
+        "id": "q6",
+        "question": "在对客转义项目的精分部分，第一次精分主要关注什么？",
+        "options": [
+          "输入数据格式",
+          "输出结果的质量",
+          "字段的完整性",
+          "模型的稳定性"
+        ],
+        "correct_answer": 0,
+        "explanation": "第一次精分主要关注输入数据的格式和质量，以确保数据的有效性。"
+      },
+      {
+        "id": "q10",
+        "question": "在处理未使用的键时，代码如何处理它们？",
+        "options": [
+          "直接删除",
+          "记录日志",
+          "返回给用户",
+          "生成其他要求"
+        ],
+        "correct_answer": 3,
+        "explanation": "代码会检查未使用的键并生成其他要求，列出未使用的字段信息。"
+      },
+      {
+        "id": "q15",
+        "question": "在对客转义智能体的总结中，我们强调的一个重点是什么？",
+        "options": [
+          "增加模型的复杂性",
+          "构建足够多的测试用例",
+          "简化代码逻辑",
+          "减少用户输入"
+        ],
+        "correct_answer": 1,
+        "explanation": "总结中强调构建足够多、覆盖边界情况的测试用例，以验证每个环节的有效性。"
+      }
+    ]
   }
 }

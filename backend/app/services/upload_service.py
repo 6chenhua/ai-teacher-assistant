@@ -3,12 +3,15 @@
 """
 import os
 import json
+import sys
 from werkzeug.utils import secure_filename
 from app.services.file_service import FileService
-from file_converter import FileConverter
 from config import Config
 import requests
 from openai import OpenAI
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../utils'))
+from file_converter import FileConverter
 
 class UploadService:
     """上传服务"""
@@ -404,6 +407,7 @@ JSON格式示例：
                 return False
 
             # 使用LLM生成信息
+            sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../utils'))
             from llm_generate_course_info import generate_course_info
             print(f"为课程 '{course_name}' 生成描述和标签...")
             generated_info = generate_course_info(course_name, lecture_content, num_tags=3)
@@ -441,6 +445,7 @@ JSON格式示例：
                 return False
 
             # 使用LLM生成信息
+            sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../utils'))
             from llm_generate_course_info import generate_course_info
             generated_info = generate_course_info(course_name, lecture_content, num_tags=3)
 

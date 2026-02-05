@@ -41,7 +41,9 @@ def login():
         'message': 'Login successful',
         'user': {
             'id': user_data['id'],
-            'username': user_data['username']
+            'username': user_data['username'],
+            'course_progress': user_data.get('course_progress', {}),
+            'quiz_history': user_data.get('quiz_history', {})
         }
     })
 

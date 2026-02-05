@@ -3,56 +3,96 @@
     {
       "id": "js_q1",
       "question": "在JavaScript中，哪个关键字用于声明常量？",
-      "options": ["var", "let", "const", "constant"],
+      "options": [
+        "var",
+        "let",
+        "const",
+        "constant"
+      ],
       "correct_answer": 2,
       "explanation": "const关键字用于声明常量，声明后的变量不能被重新赋值。"
     },
     {
       "id": "js_q2",
       "question": "以下哪个是JavaScript的正确箭头函数语法？",
-      "options": ["=> (x) { return x * 2; };", "x => { return x * 2; }", "(x) => { return x * 2 }", "x return x * 2;"],
+      "options": [
+        "=> (x) { return x * 2; };",
+        "x => { return x * 2; }",
+        "(x) => { return x * 2 }",
+        "x return x * 2;"
+      ],
       "correct_answer": 2,
       "explanation": "箭头函数的语法是 (参数) => { 函数体 }，单参数可以省略括号，单行返回可以省略return和花括号。"
     },
     {
       "id": "js_q3",
       "question": "如何使用querySelector选择类名为'myClass'的元素？",
-      "options": ["document.getElementById('myClass')", "document.querySelector('.myClass')", "document.querySelector('#myClass')", "document.getClass('myClass')"],
+      "options": [
+        "document.getElementById('myClass')",
+        "document.querySelector('.myClass')",
+        "document.querySelector('#myClass')",
+        "document.getClass('myClass')"
+      ],
       "correct_answer": 1,
       "explanation": "querySelector使用CSS选择器语法，类选择器使用.符号，所以是'.myClass'。"
     },
     {
       "id": "js_q4",
       "question": "以下哪个方法会改变原数组？",
-      "options": ["map()", "filter()", "push()", "slice()"],
+      "options": [
+        "map()",
+        "filter()",
+        "push()",
+        "slice()"
+      ],
       "correct_answer": 2,
       "explanation": "push()方法会向数组末尾添加元素并改变原数组。map()、filter()和slice()都返回新数组，不改变原数组。"
     },
     {
       "id": "js_q5",
       "question": "JavaScript中，'==='运算符的作用是什么？",
-      "options": ["赋值", "相等比较（不检查类型）", "严格相等比较（检查类型）", "不等比较"],
+      "options": [
+        "赋值",
+        "相等比较（不检查类型）",
+        "严格相等比较（检查类型）",
+        "不等比较"
+      ],
       "correct_answer": 2,
       "explanation": "'==='是严格相等运算符，会比较值和类型是否都相等。'=='只比较值，会进行类型转换。"
     },
     {
       "id": "js_q6",
       "question": "如何给元素添加一个类名？",
-      "options": ["element.add('newClass')", "element.classList.add('newClass')", "element.className = 'newClass'", "element.setAttribute('class', 'newClass')"],
+      "options": [
+        "element.add('newClass')",
+        "element.classList.add('newClass')",
+        "element.className = 'newClass'",
+        "element.setAttribute('class', 'newClass')"
+      ],
       "correct_answer": 1,
       "explanation": "classList.add()方法是用于添加类名的方式。虽然选项3也可以，但会覆盖所有现有类名。"
     },
     {
       "id": "js_q7",
       "question": "以下哪个是处理异步操作的现代方式？",
-      "options": ["setTimeout", "callback", "Promise/async-await", "eval"],
+      "options": [
+        "setTimeout",
+        "callback",
+        "Promise/async-await",
+        "eval"
+      ],
       "correct_answer": 2,
       "explanation": "Promise和async-await是现代JavaScript处理异步操作的标准方式，使代码更清晰易读。"
     },
     {
       "id": "js_q8",
       "question": "要阻止表单默认提交行为，应该调用哪个方法？",
-      "options": ["event.preventDefault()", "event.stopPropagation()", "event.stopImmediatePropagation()", "return false"],
+      "options": [
+        "event.preventDefault()",
+        "event.stopPropagation()",
+        "event.stopImmediatePropagation()",
+        "return false"
+      ],
       "correct_answer": 0,
       "explanation": "event.preventDefault()方法用于阻止事件的默认行为，如表单提交、链接跳转等。"
     }

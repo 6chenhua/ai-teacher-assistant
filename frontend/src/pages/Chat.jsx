@@ -1,11 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { getCourseDetail, sendMessage } from '../services/api';
+import { getCourseDetail, sendMessage, sendMessageStream } from '../services/api';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import 'highlight.js/styles/github-dark.css';
+
+const CustomChatMarkdown = ({ children }) => {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      rehypePlugins={[rehypeHighlight]}
+      components={{
+        p: ({ node, ...props }) => <p style={{ marginBottom: '12px', lineHeight: '1.8' }} {...props} />,
+        ul: ({ node, ...props }) => <ul style={{ marginBottom: '12px', paddingLeft: '24px' }} {...props} />,
+        ol: ({ node, ...props }) => <ol style={{ marginBottom: '12px', paddingLeft: '24px' }} {...props} />,
+        li: ({ node, ...props }) => <li style={{ marginBottom: '8px' }} {...props} />,
+      }}
+    >
+      {children}
+    </ReactMarkdown>
+  );
+};
 
 const Chat = () => {
   const { courseId } = useParams();
@@ -37,17 +54,47 @@ const Chat = () => {
     if (!inputMessage.trim() || sending) return;
 
     const userMsg = { role: 'user', content: inputMessage };
-    setMessages([...messages, userMsg]);
+    setMessages(prev => [...prev, userMsg]);
     setInputMessage('');
     setSending(true);
 
     try {
-      const response = await sendMessage(courseId, inputMessage);
-      const assistantMsg = { role: 'assistant', content: response.response };
-      setMessages(prev => [...prev, assistantMsg]);
+      let streamContent = '';
+      await sendMessageStream(courseId, inputMessage, (chunk) => {
+        streamContent += chunk;
+        if (streamContent.trim()) {
+          setMessages(prev => {
+            const newMessages = [...prev];
+            const lastMsg = newMessages[newMessages.length - 1];
+            if (lastMsg.role !== 'assistant') {
+              newMessages.push({ role: 'assistant', content: streamContent });
+            } else {
+              newMessages[newMessages.length - 1] = {
+                ...lastMsg,
+                content: streamContent
+              };
+            }
+            return newMessages;
+          });
+        }
+      });
     } catch (err) {
-      console.error('发送消息失败', err);
-      setMessages(prev => [...prev, { role: 'assistant', content: '抱歉,发送消息失败，请稍后再试。' }]);
+      console.error('流式发送失败，尝试降级:', err);
+      try {
+        const response = await sendMessage(courseId, inputMessage);
+        setMessages(prev => {
+          const newMessages = [...prev];
+          newMessages.push({ role: 'assistant', content: response.response });
+          return newMessages;
+        });
+      } catch (fallbackErr) {
+        console.error('发送消息失败', fallbackErr);
+        setMessages(prev => {
+          const newMessages = [...prev];
+          newMessages.push({ role: 'assistant', content: '抱歉,发送消息失败，请稍后再试。' });
+          return newMessages;
+        });
+      }
     } finally {
       setSending(false);
     }
@@ -86,18 +133,15 @@ const Chat = () => {
             {messages.map((msg, index) => (
               <div key={index} className={`chat-message ${msg.role}`}>
                 {msg.role === 'assistant' ? (
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    rehypePlugins={[rehypeHighlight]}
-                  >
+                  <CustomChatMarkdown>
                     {msg.content}
-                  </ReactMarkdown>
+                  </CustomChatMarkdown>
                 ) : (
-                  msg.content
+                  <div style={{ lineHeight: '1.8', whiteSpace: 'pre-wrap' }}>{msg.content}</div>
                 )}
               </div>
             ))}
-            {sending && (
+            {sending && (messages.length === 0 || messages[messages.length - 1].role !== 'assistant') && (
               <div className="chat-message assistant">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span style={{ animation: 'pulse 1.5s infinite', fontSize: '18px' }}>💭</span>
