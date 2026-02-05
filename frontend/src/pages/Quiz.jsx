@@ -14,7 +14,17 @@ const CustomMarkdown = ({ children }) => {
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHighlight]}
         components={{
-          p: ({ node, ...props }) => <p style={{ marginBottom: '12px' }} {...props} />,
+          p: ({ node, ...props }) => (
+            <p 
+              style={{ 
+                marginBottom: '12px',
+                whiteSpace: 'pre-wrap',
+                wordWrap: 'break-word',
+                overflowWrap: 'break-word'
+              }} 
+              {...props} 
+            />
+          ),
           ul: ({ node, ...props }) => <ul style={{ marginBottom: '12px', paddingLeft: '24px' }} {...props} />,
           ol: ({ node, ...props }) => <ol style={{ marginBottom: '12px', paddingLeft: '24px' }} {...props} />,
           li: ({ node, ...props }) => <li style={{ marginBottom: '8px' }} {...props} />,

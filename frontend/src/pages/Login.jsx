@@ -46,21 +46,14 @@ const Login = () => {
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: '100px auto', padding: 30 }}>
-      <div className="card">
-        <h2 style={{ marginBottom: 20, textAlign: 'center' }}>登录</h2>
+    <div className="login-container">
+      <div className="login-card">
+        <div className="card-title">🌸 AI教学助手</div>
+        <div className="card-subtitle">欢迎回来，开始学习之旅</div>
         
         {error && (
-          <div style={{ 
-            color: '#dc3545', 
-            marginBottom: 15, 
-            textAlign: 'center',
-            padding: '10px',
-            border: '1px solid #dc3545',
-            borderRadius: '4px',
-            backgroundColor: '#f8d7da'
-          }}>
-            <strong>错误：</strong> {error}
+          <div className="alert alert-danger" style={{ textAlign: 'center' }}>
+            {error}
           </div>
         )}
         
@@ -72,10 +65,11 @@ const Login = () => {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               disabled={loading}
-              placeholder="请输入用户名"
-              style={loading ? { backgroundColor: '#f0f0f0' } : {}}
+              placeholder="请输入您的用户名"
+              autoComplete="username"
             />
           </div>
+          
           <div className="form-group">
             <label>密码</label>
             <input
@@ -83,26 +77,27 @@ const Login = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading}
-              placeholder="请输入密码"
-              style={loading ? { backgroundColor: '#f0f0f0' } : {}}
+              placeholder="请输入您的密码"
+              autoComplete="current-password"
             />
           </div>
+          
           <button 
             type="submit" 
             className="btn btn-primary" 
-            style={{ width: '100%' }}
+            style={{ width: '100%', padding: '14px 24px', fontSize: '16px' }}
             disabled={loading}
           >
-            {loading ? '登录中...' : '登录'}
+            {loading ? '登录中...' : '🚀 开始学习'}
           </button>
         </form>
         
-        <div style={{ textAlign: 'center', marginTop: 15, fontSize: '14px', color: '#666' }}>
-          <p style={{ marginBottom: 10 }}>
-            还没有账号？ <Link to="/register">立即注册</Link>
+        <div className="login-footer">
+          <p style={{ marginBottom: '10px' }}>
+            还没有账号？ <Link to="/register" className="link">立即注册</Link>
           </p>
-          <p style={{ marginBottom: 0 }}>
-            <strong>提示：</strong>管理员账号：用户名 <code>1</code>，密码 <code>1</code>
+          <p style={{ marginBottom: '0', color: '#999', fontSize: '12px' }}>
+            <strong style={{ color: '#FF6B6B' }}>提示：</strong>管理员账号：用户名 <code className="inline-code">1</code>，密码 <code className="inline-code">1</code>
           </p>
         </div>
       </div>

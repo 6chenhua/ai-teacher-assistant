@@ -89,8 +89,9 @@ class ChatService:
 回答要求：
 1. 准确理解问题
 2. 基于课程内容提供答案
-3. 解释清晰易懂
-4. 如果问题涉及代码，请提供代码示例"""
+3. **每个小段落控制在2-3句话，使用换行符（\\n\\n）区分不同主题**
+4. 如果问题涉及代码，请使用代码块格式
+5. **适当使用列表格式提高可读性**"""
 
         try:
             response = self.client.chat.completions.create(
@@ -120,8 +121,8 @@ class ChatService:
 回答要求：
 1. 准确理解问题
 2. 基于课程内容提供答案
-3. 解释清晰易懂
-4. 如果问题涉及代码，请提供代码示例"""
+3. **每个段落保持简洁（2-3句话），使用换行符（\\n\\n）区分**
+4. 使用列表、标题等Markdown格式提高可读性"""
 
         try:
             response = self.client.chat.completions.create(
@@ -246,7 +247,7 @@ class ChatService:
 2. 说明（为什么需要复习）
 3. 建议的学习方法
 
-格式要求清晰、条理清楚。"""
+格式要求：**使用换行符（\\n）区分不同部分，避免长篇大论。每个知识点独立成段。**"""
 
         try:
             response = self.client.chat.completions.create(

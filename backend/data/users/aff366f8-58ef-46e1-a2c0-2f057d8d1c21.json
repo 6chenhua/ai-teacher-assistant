@@ -16,12 +16,12 @@
     },
     "course_f4ebd2dc": {
       "completed": false,
-      "score": 80.0,
+      "score": 10.0,
       "last_attempt": {
         "total": 10,
-        "correct": 8,
-        "wrong": 2,
-        "score": 80.0,
+        "correct": 1,
+        "wrong": 9,
+        "score": 10.0,
         "passed": false
       }
     },
@@ -33,6 +33,17 @@
         "correct": 3,
         "wrong": 7,
         "score": 30.0,
+        "passed": false
+      }
+    },
+    "course_9cc4fa1a": {
+      "completed": false,
+      "score": 22.22222222222222,
+      "last_attempt": {
+        "total": 9,
+        "correct": 2,
+        "wrong": 7,
+        "score": 22.22,
         "passed": false
       }
     }
@@ -47,9 +58,9 @@
     },
     "course_f4ebd2dc": {
       "total": 10,
-      "correct": 8,
-      "wrong": 2,
-      "score": 80.0,
+      "correct": 1,
+      "wrong": 9,
+      "score": 10.0,
       "passed": false
     },
     "duike_escapes": {
@@ -58,31 +69,109 @@
       "wrong": 7,
       "score": 30.0,
       "passed": false
+    },
+    "course_9cc4fa1a": {
+      "total": 9,
+      "correct": 2,
+      "wrong": 7,
+      "score": 22.22,
+      "passed": false
     }
   },
   "wrong_questions": {
     "duibo_coordinated_deployment": [],
     "course_f4ebd2dc": [
       {
-        "id": "q25",
-        "question": "模仿文档中的“维度要求”，在生成“美食攻略”时，提示词应明确要求包含？",
+        "id": "q5",
+        "question": "第一轮精分后，推荐理由的生成方式变成了？",
         "options": [
-          "餐厅名称 + 必点菜品 + 价格区间 + 距离景点的距离",
-          "越多越好",
-          "无此选项",
-          "无此选项"
+          "依然由一个提示词生成，但分成了七段",
+          "由七个独立的提示词分别生成不同维度的内容，最后合并",
+          "由人工写前三段，AI 写后四段"
         ],
-        "correct_answer": 0,
+        "correct_answer": 1,
         "explanation": ""
       },
       {
-        "id": "q39",
-        "question": "流程图在行程规划项目中的价值在于？",
+        "id": "q7",
+        "question": "第二轮精分引入的核心角色是？",
         "options": [
-          "记录景点的图片",
-          "明确数据流向和子任务的依赖关系",
-          "无此选项",
-          "无此选项"
+          "翻译智能体",
+          "整合润色智能体（汇总并统一口吻）",
+          "数据校验智能体"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q9",
+        "question": "文档中提到，博主信息（BloggerInfo）在代码中是如何获取的？",
+        "options": [
+          "用户手动输入",
+          "根据输入的 uid 由代码自动调用接口获取",
+          "模型自己搜索"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q11",
+        "question": "第一轮精分的效果是？",
+        "options": [
+          "准确率下降",
+          "成功覆盖了所有维度，解决了内容遗漏问题",
+          "生成速度变慢了 10 倍"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q13",
+        "question": "文档中“人设风格”维度要求具象化描述什么？",
+        "options": [
+          "博主的真实姓名",
+          "人设标签 + 内容形式 + 风格关键词",
+          "博主的粉丝数量"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q21",
+        "question": "如果一个提示词要求同时生成上述 5 项内容，结果经常漏掉“预算分析”。参照文档，你应该？",
+        "options": [
+          "在提示词末尾加感叹号",
+          "将 5 项内容拆分为 5 个独立的子提示词生成"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q23",
+        "question": "为了解决上述不连贯问题，你应该增加一个？",
+        "options": [
+          "更多的景点数据",
+          "汇总润色智能体，负责统筹全文逻辑和口吻"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q29",
+        "question": "在行程规划智能体中，`prompt_map` 应该映射的是？",
+        "options": [
+          "用户的手机号",
+          "不同维度（交通、住宿等）对应的提示词模版"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "q33",
+        "question": "在“预算分析”维度，如果代码计算出超支，模型应？",
+        "options": [
+          "强行说没超支",
+          "基于事实 Judgment 给出优化调整建议"
         ],
         "correct_answer": 1,
         "explanation": ""
@@ -172,6 +261,81 @@
         ],
         "correct_answer": 1,
         "explanation": "总结中强调构建足够多、覆盖边界情况的测试用例，以验证每个环节的有效性。"
+      }
+    ],
+    "course_9cc4fa1a": [
+      {
+        "id": "7",
+        "question": "文档中提到的智能体“无状态地生成回复”是指？",
+        "options": [
+          "不记录任何信息",
+          "每次生成仅根据当前提供的完整上下文进行判断",
+          "模型不需要联网"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "13",
+        "question": "文档认为，流程图中“节点”的定义对于技术、业务、编程三方的意义在于？",
+        "options": [
+          "增加文档美观度",
+          "减少语言歧义，让三方直观理解流程走向",
+          "提高打印速度"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "19",
+        "question": "在代码实现中，`prompt_map` 的作用是？",
+        "options": [
+          "存储所有客户的地址",
+          "存储不同流程状态对应的提示词 ID",
+          "存储模型的 Token 消耗"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "21",
+        "question": "用户输入“我不想跟机器人说话，我要找律师！”，根据文档经验，应优先触发？",
+        "options": [
+          "法律建议生成",
+          "转人工判断逻辑"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "27",
+        "question": "如果法律智能体在初筛阶段就开始长篇大论分析判例，这可能违反了文档中的？",
+        "options": [
+          "转人工判断原则",
+          "单一职责原则（初筛阶段应只负责信息收集）"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "35",
+        "question": "新增“离婚协议书模版生成”功能时，在 `prompt_map` 中应？",
+        "options": [
+          "改写所有提示词",
+          "增加一个新的 process 状态及其对应的子 Prompt"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
+      },
+      {
+        "id": "39",
+        "question": "在法律智能体中，需求分析表应明确？",
+        "options": [
+          "律师的月薪",
+          "每个节点的输入输出及验收标准"
+        ],
+        "correct_answer": 1,
+        "explanation": ""
       }
     ]
   }
