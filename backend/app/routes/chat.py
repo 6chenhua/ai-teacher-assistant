@@ -33,7 +33,9 @@ def chat_stream(course_id):
 
         def generate():
             for chunk in chat_service.chat_stream(course_id, message):
-                yield f"data: {chunk}\n\n"
+                # 将换行符替换为占位符，避免与SSE协议的\n\n冲突
+                processed_chunk = chunk.replace('\n', '<|newline|>')
+                yield f"data: {processed_chunk}\n\n"
 
         return Response(
             stream_with_context(generate()),

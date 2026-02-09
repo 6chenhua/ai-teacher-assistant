@@ -82,7 +82,9 @@ const Quiz = () => {
 
         try {
           await getRecommendationsStream(courseId, user.id, (chunk) => {
-            setRecommendations(prev => prev + chunk);
+            // 将占位符替换回换行符
+            const processedChunk = chunk.replace(/<\|newline\|>/g, '\n');
+            setRecommendations(prev => prev + processedChunk);
           });
         } catch (err) {
           console.error('流式获取推荐失败，尝试降级:', err);

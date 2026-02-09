@@ -1,0 +1,8 @@
+{
+  "id": "b5e5d5bf-bcca-4786-913c-cf74d5457e03",
+  "username": "1",
+  "password_hash": "scrypt:32768:8:1$gNWm7HMW3OvsACca$9946ce902f31c0f7349607aada3245a90f6901a6e6e7c50de7a1f9192b8425ce4c5f411460a809d7981392951f1c7c578a4bd012a4919584d4abfbdc99441f6c",
+  "course_progress": {},
+  "quiz_history": {},
+  "wrong_questions": {}
+}

@@ -141,11 +141,14 @@ def get_recommendations_stream(course_id):
         def generate():
             if wrong_questions:
                 for chunk in chat_svc.recommend_study_points_stream(course_id, wrong_questions):
-                    yield f"data: {chunk}\n\n"
+                    # 将换行符替换为占位符，避免与SSE协议的\n\n冲突
+                    processed_chunk = chunk.replace('\n', '<|newline|>')
+                    yield f"data: {processed_chunk}\n\n"
             else:
                 message = "恭喜您！您答对了所有题目，掌握情况非常好。建议您继续保持，并尝试挑战更高难度的内容。"
                 for char in message:
-                    yield f"data: {char}\n\n"
+                    processed_char = char.replace('\n', '<|newline|>')
+                    yield f"data: {processed_char}\n\n"
 
         return Response(
             stream_with_context(generate()),

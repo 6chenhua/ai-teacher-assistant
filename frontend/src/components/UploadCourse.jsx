@@ -26,6 +26,11 @@ const UploadCourse = ({ onUploadSuccess }) => {
       return false;
     }
 
+    if (!courseName || !courseName.trim()) {
+      setError('请输入课程名称');
+      return false;
+    }
+
     const allowedExtensions = ['pdf', 'txt', 'md', 'json'];
     const lectureExt = lectureFile.name.split('.').pop().toLowerCase();
 
@@ -81,23 +86,34 @@ const UploadCourse = ({ onUploadSuccess }) => {
         body: formData,
       });
 
-      const data = await response.json();
+      let data;
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.includes('application/json')) {
+        data = await response.json();
+      } else {
+        const text = await response.text();
+        data = { error: text || '服务器返回错误格式' };
+      }
 
       if (response.ok) {
         setSuccess('课程上传成功！');
         onUploadSuccess && onUploadSuccess();
 
-        // 2秒后关闭模态框并重置表单
         setTimeout(() => {
           setShowModal(false);
           resetForm();
         }, 2000);
       } else {
-        setError(data.error || '上传失败，请重试');
+        const errorMsg = data.error || data.message || `上传失败 (状态码: ${response.status})`;
+        setError(errorMsg);
       }
     } catch (err) {
-      setError('上传失败，请检查网络连接');
-      console.error('Upload error:', err);
+      console.error('Upload error details:', err);
+      if (err.name === 'TypeError' && err.message.includes('Failed to fetch')) {
+        setError('无法连接到服务器，请确认后端服务已启动');
+      } else {
+        setError('上传失败：' + (err.message || '未知错误'));
+      }
     } finally {
       setUploading(false);
     }

@@ -17,10 +17,7 @@ const CustomChatMarkdown = ({ children }) => {
           <p 
             style={{ 
               marginBottom: '12px', 
-              lineHeight: '1.8',
-              whiteSpace: 'pre-wrap',
-              wordWrap: 'break-word',
-              overflowWrap: 'break-word'
+              lineHeight: '1.8'
             }} 
             {...props} 
           />
@@ -42,6 +39,7 @@ const Chat = () => {
   const [inputMessage, setInputMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
+  const [useStream, setUseStream] = useState(false);
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -69,28 +67,40 @@ const Chat = () => {
     setInputMessage('');
     setSending(true);
 
-    try {
-      let streamContent = '';
-      await sendMessageStream(courseId, inputMessage, (chunk) => {
-        streamContent += chunk;
-        if (streamContent.trim()) {
-          setMessages(prev => {
-            const newMessages = [...prev];
-            const lastMsg = newMessages[newMessages.length - 1];
-            if (lastMsg.role !== 'assistant') {
-              newMessages.push({ role: 'assistant', content: streamContent });
-            } else {
-              newMessages[newMessages.length - 1] = {
-                ...lastMsg,
-                content: streamContent
-              };
-            }
-            return newMessages;
-          });
-        }
-      });
-    } catch (err) {
-      console.error('流式发送失败，尝试降级:', err);
+    if (useStream) {
+      try {
+        let streamContent = '';
+        await sendMessageStream(courseId, inputMessage, (chunk) => {
+          // 将占位符替换回换行符
+          const processedChunk = chunk.replace(/<\|newline\|>/g, '\n');
+          streamContent += processedChunk;
+          if (streamContent.trim()) {
+            setMessages(prev => {
+              const newMessages = [...prev];
+              const lastMsg = newMessages[newMessages.length - 1];
+              if (lastMsg.role !== 'assistant') {
+                newMessages.push({ role: 'assistant', content: streamContent });
+              } else {
+                newMessages[newMessages.length - 1] = {
+                  ...lastMsg,
+                  content: streamContent
+                };
+              }
+              return newMessages;
+            });
+          }
+        });
+      } catch (err) {
+        console.error('流式发送失败:', err);
+        setMessages(prev => {
+          const newMessages = [...prev];
+          newMessages.push({ role: 'assistant', content: `流式发送失败: ${err.message}` });
+          return newMessages;
+        });
+      } finally {
+        setSending(false);
+      }
+    } else {
       try {
         const response = await sendMessage(courseId, inputMessage);
         setMessages(prev => {
@@ -98,16 +108,16 @@ const Chat = () => {
           newMessages.push({ role: 'assistant', content: response.response });
           return newMessages;
         });
-      } catch (fallbackErr) {
-        console.error('发送消息失败', fallbackErr);
+      } catch (err) {
+        console.error('发送消息失败', err);
         setMessages(prev => {
           const newMessages = [...prev];
-          newMessages.push({ role: 'assistant', content: '抱歉,发送消息失败，请稍后再试。' });
+          newMessages.push({ role: 'assistant', content: `发送消息失败: ${err.message}` });
           return newMessages;
         });
+      } finally {
+        setSending(false);
       }
-    } finally {
-      setSending(false);
     }
   };
 
@@ -123,12 +133,26 @@ const Chat = () => {
           </button>
           <h1 style={{ display: 'inline-block' }}>{course.name} - AI问答</h1>
         </div>
-        <button
-          onClick={() => navigate(`/course/${courseId}/quiz`)}
-          className="btn btn-primary"
-        >
-          开始测验
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginRight: '10px', fontSize: '14px' }}>
+            <input
+              type="checkbox"
+              id="useStream"
+              checked={useStream}
+              onChange={(e) => setUseStream(e.target.checked)}
+              style={{ transform: 'scale(1.2)', cursor: 'pointer' }}
+            />
+            <label htmlFor="useStream" style={{ cursor: 'pointer', color: '#333' }}>
+              流式返回
+            </label>
+          </div>
+          <button
+            onClick={() => navigate(`/course/${courseId}/quiz`)}
+            className="btn btn-primary"
+          >
+            开始测验
+          </button>
+        </div>
       </div>
 
       <div className="card">
@@ -141,17 +165,22 @@ const Chat = () => {
                 <div style={{ fontSize: '14px', marginTop: '10px' }}>向我问任何关于本课程的问题</div>
               </div>
             )}
-            {messages.map((msg, index) => (
-              <div key={index} className={`chat-message ${msg.role}`}>
-                {msg.role === 'assistant' ? (
-                  <CustomChatMarkdown>
-                    {msg.content}
-                  </CustomChatMarkdown>
-                ) : (
-                  <div style={{ lineHeight: '1.8', whiteSpace: 'pre-wrap' }}>{msg.content}</div>
-                )}
-              </div>
-            ))}
+            {messages.map((msg, index) => {
+              const isMarkdown = msg.role === 'assistant';
+              return (
+                <div key={index} className={`chat-message ${msg.role}`}>
+                  {isMarkdown ? (
+                    <CustomChatMarkdown>
+                      {msg.content}
+                    </CustomChatMarkdown>
+                  ) : (
+                    <div style={{ lineHeight: '1.8', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                      {msg.content}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
             {sending && (messages.length === 0 || messages[messages.length - 1].role !== 'assistant') && (
               <div className="chat-message assistant">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

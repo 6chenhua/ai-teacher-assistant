@@ -69,7 +69,14 @@ class DataService:
         filepath = self.get_user_file_path(user_id)
         return self._read_json(filepath) if os.path.exists(filepath) else None
     
-    def create_user(self, username: str, password: str) -> Dict:
+    def create_user(self, username: str, password: str) -> Optional[Dict]:
+        for filename in os.listdir(Config.USERS_DIR):
+            if filename.endswith('.json'):
+                filepath = os.path.join(Config.USERS_DIR, filename)
+                user_data = self._read_json(filepath)
+                if user_data.get('username') == username:
+                    return None
+        
         user_id = str(uuid.uuid4())
         user_data = {
             'id': user_id,

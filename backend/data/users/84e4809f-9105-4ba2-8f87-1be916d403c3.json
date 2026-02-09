@@ -1,0 +1,43 @@
+{
+  "id": "84e4809f-9105-4ba2-8f87-1be916d403c3",
+  "username": "1",
+  "password_hash": "scrypt:32768:8:1$zg7riUtsWZA5ShD3$366ba51399af1fd7009587f29db88c19f74a379ef6bdab707c29e8e14f6a2c4d803835b5bb22cdca7e60f23671fc974222891f440c9132ed76f012ce4fef1553",
+  "course_progress": {
+    "course_fd33bc38": {
+      "completed": false,
+      "score": 66.66666666666666,
+      "last_attempt": {
+        "total": 3,
+        "correct": 2,
+        "wrong": 1,
+        "score": 66.67,
+        "passed": false
+      }
+    }
+  },
+  "quiz_history": {
+    "course_fd33bc38": {
+      "total": 3,
+      "correct": 2,
+      "wrong": 1,
+      "score": 66.67,
+      "passed": false
+    }
+  },
+  "wrong_questions": {
+    "course_fd33bc38": [
+      {
+        "id": "q15",
+        "question": "统筹智能体管理的子智能体不包括以下哪一个？",
+        "options": [
+          "001 选号",
+          "002 全局 QA",
+          "005 财务结算",
+          "无此选项"
+        ],
+        "correct_answer": 2,
+        "explanation": ""
+      }
+    ]
+  }
+}

@@ -15,6 +15,9 @@ def register():
     
     user_data = data_service.create_user(username, password)
     
+    if not user_data:
+        return jsonify({'error': 'Username already exists'}), 422
+    
     return jsonify({
         'message': 'User created successfully',
         'user': {

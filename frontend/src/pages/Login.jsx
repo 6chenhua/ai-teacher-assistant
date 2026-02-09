@@ -96,9 +96,9 @@ const Login = () => {
           <p style={{ marginBottom: '10px' }}>
             还没有账号？ <Link to="/register" className="link">立即注册</Link>
           </p>
-          <p style={{ marginBottom: '0', color: '#999', fontSize: '12px' }}>
-            <strong style={{ color: '#FF6B6B' }}>提示：</strong>管理员账号：用户名 <code className="inline-code">1</code>，密码 <code className="inline-code">1</code>
-          </p>
+          {/*<p style={{ marginBottom: '0', color: '#999', fontSize: '12px' }}>*/}
+          {/*  <strong style={{ color: '#FF6B6B' }}>提示：</strong>管理员账号：用户名 <code className="inline-code">1</code>，密码 <code className="inline-code">1</code>*/}
+          {/*</p>*/}
         </div>
       </div>
     </div>

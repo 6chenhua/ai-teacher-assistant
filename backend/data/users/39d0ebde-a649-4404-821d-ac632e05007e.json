@@ -1,0 +1,8 @@
+{
+  "id": "39d0ebde-a649-4404-821d-ac632e05007e",
+  "username": "chen",
+  "password_hash": "scrypt:32768:8:1$bjQfHsaEPkBoV8Hi$523c92a6162cf1c05b26476832535e981f88f6fe68569629c1ab0db1538c2641f950bd325f18b24c1f97616795f261fd79c89cc499cc9242b347684f67663a41",
+  "course_progress": {},
+  "quiz_history": {},
+  "wrong_questions": {}
+}
